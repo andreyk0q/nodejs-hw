@@ -1,8 +1,7 @@
-import createHttpError from 'http-errors';
+import { HttpError } from 'http-errors';
 
 export const errorHandler = (err, req, res, next) => {
-  const isHttpError = err instanceof createHttpError.HttpError;
-  const status = isHttpError ? err.status : 500;
+  const status = err instanceof HttpError ? err.status : 500;
 
   if (status >= 500) console.error(err);
 
